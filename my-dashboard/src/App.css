@@ -1,0 +1,118 @@
+/* --- Global Variables --- */
+:root {
+  --sidebar-width: 260px;
+  --primary-blue: #0d6efd;
+  --bg-light: #f8faff;
+  --text-muted: #8e95a2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-light); /* Matches main content */
+  font-family: 'Inter', sans-serif;
+}
+
+/* --- Layout Structure --- */
+.dashboard-wrapper {
+  display: flex; /* Simple flex is more reliable for edge-to-edge */
+  width: 100%;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: white;
+  border-right: 1px solid #eee;
+  padding: 1.5rem;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 2rem;
+  background-color: var(--bg-light); /* Force color match */
+  min-width: 0;
+}
+
+/* CRITICAL FIX: 
+   Bootstrap Rows use negative margins which cause the "white gap" 
+   on the right by pushing content out of the viewport.
+*/
+.row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  --bs-gutter-x: 1.5rem; /* Standard spacing between cards */
+}
+
+.container-fluid {
+  padding: 0 !important;
+}
+
+/* --- Navigation --- */
+.nav-link {
+  color: var(--text-muted) !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 15px;
+  border-radius: 10px;
+  text-decoration: none;
+  margin-bottom: 4px;
+}
+
+.nav-link:hover, .nav-link.active {
+  background-color: var(--primary-blue) !important;
+  color: white !important;
+}
+
+/* --- Cards & Charts --- */
+.card-custom {
+  background: white;
+  border: none;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  height: 100%;
+}
+
+.chart-container {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+
+/* --- Mobile Logic --- */
+@media (max-width: 992px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.show {
+    transform: translateX(0);
+  }
+  .main-content {
+    margin-left: 0;
+    padding: 1rem;
+    width: 100%;
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1050;
+}
